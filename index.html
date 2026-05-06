@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta — DGEyC × ITSE 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #0f1e3d;
+    --blue:   #1a4480;
+    --accent: #e8a020;
+    --accent2:#f0c060;
+    --green:  #1a6b3a;
+    --white:  #f8f6f0;
+    --muted:  rgba(248,246,240,0.55);
+    --border: rgba(248,246,240,0.1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: grid; place-items: center;
+    position: relative; padding: 3rem 2rem; text-align: center;
+    background: radial-gradient(ellipse 80% 60% at 30% 50%, rgba(26,68,128,0.35) 0%, transparent 70%);
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(248,246,240,0.025) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(248,246,240,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-inner { position: relative; max-width: 780px; }
+  .badge {
+    display: inline-block; background: rgba(232,160,32,0.12);
+    border: 1px solid rgba(232,160,32,0.35); color: var(--accent2);
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; padding: 0.35rem 1.1rem; border-radius: 2rem; margin-bottom: 2rem;
+    animation: up 0.5s ease both;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem); line-height: 1.1;
+    margin-bottom: 1.2rem; animation: up 0.5s 0.12s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 1rem; font-weight: 300; color: var(--muted);
+    max-width: 560px; margin: 0 auto 2.5rem; line-height: 1.7;
+    animation: up 0.5s 0.24s ease both;
+  }
+  .hero-meta {
+    display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+    font-size: 0.78rem; color: rgba(248,246,240,0.4);
+    animation: up 0.5s 0.36s ease both;
+  }
+  .hero-meta strong { color: var(--accent); font-weight: 600; }
+  .scroll { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(248,246,240,0.25); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+  .scroll::after { content: ''; width: 1px; height: 36px;
+    background: linear-gradient(to bottom, rgba(248,246,240,0.25), transparent); }
+
+  /* TIMER */
+  .timer {
+    background: rgba(26,68,128,0.2); border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); padding: 2.5rem 2rem; text-align: center;
+  }
+  .timer-lbl { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; }
+  #tDisplay { font-family: 'DM Serif Display', serif; font-size: 4.5rem; letter-spacing: -0.02em; }
+  #tDisplay.warn { color: var(--accent); }
+  #tDisplay.danger { color: #e84040; }
+  .timer-btns { display: flex; gap: 0.8rem; justify-content: center; margin-top: 1.2rem; }
+  .btn { padding: 0.6rem 1.8rem; border-radius: 0.4rem; font-family: inherit;
+    font-size: 0.82rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; }
+  .btn-a { background: var(--accent); color: var(--navy); }
+  .btn-a:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-b { background: transparent; color: var(--white); border: 1px solid var(--border); }
+  .btn-b:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SECTIONS */
+  .sec { max-width: 860px; margin: 0 auto; padding: 5rem 2rem; }
+  .sec-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+  .sec-n { font-family: 'DM Serif Display', serif; font-size: 3.5rem; color: rgba(248,246,240,0.07); line-height: 1; flex-shrink: 0; }
+  .sec-t { font-family: 'DM Serif Display', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.2; }
+  .sec-t em { font-style: italic; color: var(--accent); }
+  .divider { height: 1px; background: linear-gradient(to right, transparent, var(--border), transparent); }
+  .body-text { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; }
+  .body-text strong { color: var(--white); }
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 0.9rem; }
+  .card {
+    background: rgba(248,246,240,0.04); border: 1px solid var(--border);
+    border-radius: 0.7rem; padding: 1.3rem 1.4rem;
+    opacity: 0; transform: translateY(16px); transition: border-color 0.3s, transform 0.3s;
+  }
+  .card.in { opacity: 1; transform: translateY(0); transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.3s; }
+  .card:hover { border-color: rgba(232,160,32,0.35); transform: translateY(-2px); }
+  .card-icon { font-size: 1.6rem; margin-bottom: 0.7rem; }
+  .card-title { font-size: 0.88rem; font-weight: 600; color: var(--accent2); margin-bottom: 0.4rem; }
+  .card-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 0.9rem; }
+  .step {
+    display: grid; grid-template-columns: 44px 1fr; gap: 1rem; align-items: start;
+    opacity: 0; transform: translateY(12px);
+  }
+  .step.in { opacity: 1; transform: translateY(0); transition: opacity 0.45s ease, transform 0.45s ease; }
+  .step-n {
+    width: 44px; height: 44px; background: rgba(26,68,128,0.35);
+    border: 1px solid rgba(26,68,128,0.5); border-radius: 0.45rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--accent); flex-shrink: 0;
+  }
+  .step-body h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .step-body p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+  /* METRIC BOX */
+  .metric-box {
+    background: rgba(232,160,32,0.08); border: 1px solid rgba(232,160,32,0.25);
+    border-radius: 0.8rem; padding: 1.6rem 1.8rem;
+  }
+  .metric-box h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--accent); margin-bottom: 0.6rem; }
+  .metric-box p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 0.8rem; }
+  .metric-box p:last-child { margin-bottom: 0; }
+  .metric-box strong { color: var(--white); }
+
+  /* RESULT BOX */
+  .result-box {
+    background: rgba(26,107,58,0.12); border: 1px solid rgba(26,107,58,0.3);
+    border-radius: 0.8rem; padding: 1.6rem 1.8rem;
+  }
+  .result-box h3 { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: #86efac; margin-bottom: 0.8rem; }
+
+  /* STACK */
+  .stack { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+  .pill {
+    background: rgba(248,246,240,0.06); border: 1px solid var(--border);
+    border-radius: 2rem; padding: 0.35rem 1rem; font-size: 0.78rem; color: var(--muted);
+  }
+  .pill strong { color: var(--white); font-weight: 500; }
+
+  /* CTA */
+  .cta { background: linear-gradient(135deg, rgba(26,68,128,0.25), rgba(232,160,32,0.07));
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 5rem 2rem; text-align: center; }
+  .cta-q { font-family: 'DM Serif Display', serif; font-style: italic;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem); line-height: 1.5;
+    max-width: 680px; margin: 0 auto 1.5rem; color: rgba(248,246,240,0.88); }
+  .cta-q em { font-style: normal; color: var(--accent); }
+  .cta-src { font-size: 0.72rem; color: rgba(248,246,240,0.3); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  footer { padding: 1.8rem 2rem; text-align: center; font-size: 0.72rem;
+    color: rgba(248,246,240,0.22); border-top: 1px solid rgba(248,246,240,0.06); }
+
+  @keyframes up { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  @media(max-width:600px) { .hero h1 { font-size: 2rem; } #tDisplay { font-size: 3.5rem; } }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="badge">PP2 · ITSE · 3er cuatrimestre 2026</div>
+    <h1>¿Dónde y por qué<br>se <em>rechaza</em> la encuesta?</h1>
+    <p class="hero-sub">Propuesta de práctica profesionalizante para la Dirección General de Estadística y Censos de Santiago del Estero.</p>
+    <div class="hero-meta">
+      <span>Director <strong>Roberto Ferreira Lesye</strong></span>
+      <span>·</span>
+      <span><strong>Achaval · Cabaña · Gomez · Pinto Villegas</strong></span>
+    </div>
+  </div>
+  <div class="scroll">scroll</div>
+</section>
+
+<!-- TIMER -->
+<div class="timer">
+  <div class="timer-lbl">Presentación de 5 minutos</div>
+  <div id="tDisplay">5:00</div>
+  <div class="timer-btns">
+    <button class="btn btn-a" onclick="startTimer()">▶ Iniciar</button>
+    <button class="btn btn-b" onclick="resetTimer()">↺ Reiniciar</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 1. EL PROBLEMA -->
+<div class="sec">
+  <div class="sec-head">
+    <span class="sec-n">01</span>
+    <h2 class="sec-t">El <em>problema</em></h2>
+  </div>
+  <p class="body-text">La Dirección enfrenta un <strong>alto índice de rechazo ciudadano a sus encuestas</strong>. Los ciudadanos desconfían de los encuestadores, asocian las preguntas con controles fiscales y desconocen el uso real de sus datos. Esto genera información incompleta e inexacta.</p>
+  <p class="body-text">El problema de fondo es que la Dirección <strong>no sabe dónde ni por qué ocurre ese rechazo</strong>. No hay datos geográficos, no hay análisis por zona, y los datos del Censo 2022 están dispersos en archivos que nadie cruza.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">📉</div>
+      <div class="card-title">Rechazo sin mapa</div>
+      <div class="card-desc">No se sabe en qué departamentos se concentra el problema ni cuáles son las zonas más difíciles.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">📁</div>
+      <div class="card-title">Datos dispersos</div>
+      <div class="card-desc">6 archivos del INDEC sin estructura unificada. Nadie cruza esa información para tomar decisiones.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">Recursos sin foco</div>
+      <div class="card-desc">Los encuestadores se asignan sin evidencia. No se distingue entre zonas fáciles y zonas críticas.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">⏱️</div>
+      <div class="card-title">Reportes lentos</div>
+      <div class="card-desc">Generar informes para otros ministerios toma horas de trabajo manual en Excel.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 2. LA MÉTRICA -->
+<div class="sec">
+  <div class="sec-head">
+    <span class="sec-n">02</span>
+    <h2 class="sec-t">La <em>métrica</em> central</h2>
+  </div>
+  <div class="metric-box">
+    <h3>Tasa de rechazo por departamento</h3>
+    <p>Es el porcentaje de viviendas visitadas que se niegan a responder la encuesta, desagregado por departamento. Esta es la <strong>variable objetivo del proyecto</strong> — el número que todo el análisis busca explicar y reducir.</p>
+    <p>Esta variable no existe aún en el dataset porque es un dato operativo interno de la Dirección. <strong>Por eso esta reunión es el paso más importante del proyecto.</strong> Con esa tasa, el análisis pasa de describir el territorio a explicar el problema.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 3. EL OBJETIVO -->
+<div class="sec">
+  <div class="sec-head">
+    <span class="sec-n">03</span>
+    <h2 class="sec-t">El <em>objetivo</em></h2>
+  </div>
+  <p class="body-text">Desarrollar un <strong>dashboard interactivo en Power BI</strong> que permita a la Dirección responder tres preguntas concretas:</p>
+  <div class="cards" style="grid-template-columns:1fr;">
+    <div class="card" style="border-left:3px solid var(--accent);">
+      <div class="card-title">¿Dónde se concentra el rechazo?</div>
+      <div class="card-desc">Visualización geográfica de la tasa de rechazo sobre el mapa real de los 27 departamentos de Santiago del Estero.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--accent);">
+      <div class="card-title">¿Qué características tienen las zonas con mayor rechazo?</div>
+      <div class="card-desc">Análisis del contexto sociodemográfico: densidad, acceso a servicios, nivel educativo, vulnerabilidad territorial.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--accent);">
+      <div class="card-title">¿Qué tipo de territorio es cada departamento?</div>
+      <div class="card-desc">Agrupamiento automático con K-Means para identificar perfiles de zona y diseñar estrategias diferenciadas de campo.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 4. EL RESULTADO FINAL -->
+<div class="sec">
+  <div class="sec-head">
+    <span class="sec-n">04</span>
+    <h2 class="sec-t">Qué soluciona el <em>resultado final</em></h2>
+  </div>
+  <div class="result-box">
+    <h3>Lo que la Dirección va a poder hacer</h3>
+    <div class="cards" style="margin-top:0.5rem;">
+      <div class="card" style="background:rgba(248,246,240,0.04);">
+        <div class="card-icon">🗺️</div>
+        <div class="card-title">Ver el rechazo en el mapa</div>
+        <div class="card-desc">Identificar de un vistazo qué departamentos tienen mayor rechazo antes de planificar el próximo operativo.</div>
+      </div>
+      <div class="card" style="background:rgba(248,246,240,0.04);">
+        <div class="card-icon">🎯</div>
+        <div class="card-title">Asignar recursos con foco</div>
+        <div class="card-desc">Enviar más encuestadores y con mayor preparación a las zonas críticas. No tratar todos los departamentos igual.</div>
+      </div>
+      <div class="card" style="background:rgba(248,246,240,0.04);">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">Reportes instantáneos</div>
+        <div class="card-desc">Los datos del Censo y los operativos en una sola pantalla. Captura del dashboard en lugar de armar tablas a mano.</div>
+      </div>
+      <div class="card" style="background:rgba(248,246,240,0.04);">
+        <div class="card-icon">🔍</div>
+        <div class="card-title">Detectar anomalías</div>
+        <div class="card-desc">Hallazgos como Mitre — único departamento con decrecimiento y mayor vulnerabilidad — visibles de inmediato.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 5. CÓMO LO HAREMOS -->
+<div class="sec">
+  <div class="sec-head">
+    <span class="sec-n">05</span>
+    <h2 class="sec-t">Cómo se <em>hace</em></h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">1</div>
+      <div class="step-body">
+        <h4>Recopilación y limpieza de datos públicos</h4>
+        <p>Se van a descargar y limpiar 6 cuadros del Censo 2022 (INDEC) y el mapa oficial de departamentos (IGN). Se va a construir un dataset unificado de 27 departamentos × 13 variables en Python con openpyxl y pandas.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">2</div>
+      <div class="step-body">
+        <h4>Datos operativos internos — esta reunión</h4>
+        <p>Se solicitarán los registros de tasas de respuesta y rechazo por operativo. Si no están digitalizados, se entregará una planilla de registro con semáforo automático lista para conectar a Power BI.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">3</div>
+      <div class="step-body">
+        <h4>EDA — análisis exploratorio</h4>
+        <p>Se van a generar visualizaciones en Python sobre el dataset completo, analizar correlaciones entre variables sociodemográficas y tasa de rechazo, y documentar las primeras conclusiones. Entrega: 8 de junio.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">4</div>
+      <div class="step-body">
+        <h4>Modelo K-Means</h4>
+        <p>Se va a agrupar automáticamente los 27 departamentos en perfiles de territorio (urbano denso, rural en crecimiento, rural vulnerable, crítico) con scikit-learn. Los clusters se incorporarán al mapa del dashboard como capa de color.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">5</div>
+      <div class="step-body">
+        <h4>Dashboard final y presentación</h4>
+        <p>Se entregará el dashboard completo en Power BI con todos los módulos, un manual de usuario y una presentación stand-up ante la Dirección. Entrega: 6 de julio.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stack">
+    <span class="pill"><strong>Python 3</strong></span>
+    <span class="pill"><strong>pandas</strong> · openpyxl · shapely</span>
+    <span class="pill"><strong>Power BI</strong> Desktop</span>
+    <span class="pill"><strong>scikit-learn</strong> K-Means</span>
+    <span class="pill"><strong>INDEC</strong> Censo 2022</span>
+    <span class="pill"><strong>IGN</strong> GeoJSON</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 6. DEMO DASHBOARD -->
+<div class="sec">
+  <div class="sec-head">
+    <span class="sec-n">06</span>
+    <h2 class="sec-t">Así se va a <em>ver el resultado</em></h2>
+  </div>
+  <p class="body-text">Este es un prototipo del dashboard y del modelo. Los datos demográficos son reales del Censo 2022. Los clusters del K-Means son una simulación de cómo quedaría el resultado final.</p>
+
+  <!-- DEMO PANEL -->
+  <div style="background:#f8f6f0;border-radius:1rem;overflow:hidden;margin-bottom:2rem;color:#1a1a2e;">
+
+    <!-- Header -->
+    <div style="background:#1a4480;padding:0.9rem 1.4rem;display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-size:0.8rem;color:rgba(248,246,240,0.7);font-family:'DM Sans',sans-serif;">Panel de Gestión Estadística — DGEyC Santiago del Estero · Censo 2022</span>
+      <span style="font-size:0.7rem;background:rgba(255,255,255,0.15);color:#f8f6f0;padding:2px 10px;border-radius:20px;">Demo interactivo</span>
+    </div>
+
+    <!-- KPIs -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:1rem;background:#f0ede5;">
+      <div style="background:#fff;border-radius:6px;padding:10px 12px;">
+        <div style="font-size:18px;font-weight:600;color:#1a1a2e;">1.060.906</div>
+        <div style="font-size:10px;color:#888;margin-top:2px;">Población total 2022</div>
+        <div style="font-size:10px;color:#1a6b3a;margin-top:2px;">↑ +21,4% vs 2010</div>
+      </div>
+      <div style="background:#fff;border-radius:6px;padding:10px 12px;">
+        <div style="font-size:18px;font-weight:600;color:#1a1a2e;">27</div>
+        <div style="font-size:10px;color:#888;margin-top:2px;">Departamentos</div>
+        <div style="font-size:10px;color:#888;margin-top:2px;">cobertura 100%</div>
+      </div>
+      <div style="background:#fff;border-radius:6px;padding:10px 12px;">
+        <div style="font-size:18px;font-weight:600;color:#1a1a2e;">7,7</div>
+        <div style="font-size:10px;color:#888;margin-top:2px;">Densidad hab/km²</div>
+        <div style="font-size:10px;color:#c0392b;margin-top:2px;">provincia dispersa</div>
+      </div>
+      <div style="background:#fff;border-radius:6px;padding:10px 12px;">
+        <div style="font-size:18px;font-weight:600;color:#c0392b;" id="rejRate">—</div>
+        <div style="font-size:10px;color:#888;margin-top:2px;">Tasa de rechazo prom.</div>
+        <div style="font-size:10px;color:#888;margin-top:2px;">requiere datos internos</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div style="display:flex;gap:0;border-bottom:1px solid #ddd;padding:0 1rem;background:#fff;" id="dTabs">
+      <button onclick="dTab('pob')" id="dbt-pob" class="dtab active-tab" style="padding:8px 16px;font-size:12px;border:none;background:none;cursor:pointer;border-bottom:2px solid #1a4480;font-weight:600;color:#1a4480;font-family:'DM Sans',sans-serif;">Población</button>
+      <button onclick="dTab('vuln')" id="dbt-vuln" class="dtab" style="padding:8px 16px;font-size:12px;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;color:#888;font-family:'DM Sans',sans-serif;">Vulnerabilidad</button>
+      <button onclick="dTab('kmeans')" id="dbt-kmeans" class="dtab" style="padding:8px 16px;font-size:12px;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;color:#888;font-family:'DM Sans',sans-serif;">🔵 K-Means</button>
+    </div>
+
+    <div style="padding:1rem;background:#fff;min-height:200px;">
+
+      <!-- TAB POBLACIÓN -->
+      <div id="dp-pob">
+        <div style="font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">Población 2022 — top departamentos</div>
+        <div id="demoBars2"></div>
+      </div>
+
+      <!-- TAB VULNERABILIDAD -->
+      <div id="dp-vuln" style="display:none;">
+        <div style="background:#fff8e6;border:1px solid #f0c060;border-radius:6px;padding:8px 12px;margin-bottom:10px;font-size:11px;color:#7d4a00;">
+          Índice = promedio de % sin baño + % leña + % sin agua de red + % sin internet. Mayor = más difícil para operativos.
+        </div>
+        <div id="demoVuln2"></div>
+      </div>
+
+      <!-- TAB K-MEANS -->
+      <div id="dp-kmeans" style="display:none;">
+        <div style="background:#e8f4ff;border:1px solid #b5d4f4;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:11px;color:#185FA5;">
+          Simulación del resultado del modelo K-Means. Agrupa los 27 departamentos en 4 perfiles de territorio según sus variables sociodemográficas.
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;">
+          <div style="background:#dbeafe;border-radius:6px;padding:10px 12px;border-left:3px solid #1a4480;">
+            <div style="font-size:11px;font-weight:600;color:#1a4480;margin-bottom:4px;">🔵 Cluster 1 — Urbano denso</div>
+            <div style="font-size:11px;color:#555;line-height:1.5;">Capital, Banda, Río Hondo</div>
+            <div style="font-size:10px;color:#888;margin-top:4px;">Alta densidad · servicios completos · estrategia: comunicación masiva previa</div>
+          </div>
+          <div style="background:#dcfce7;border-radius:6px;padding:10px 12px;border-left:3px solid #1a6b3a;">
+            <div style="font-size:11px;font-weight:600;color:#1a6b3a;margin-bottom:4px;">🟢 Cluster 2 — Rural en crecimiento</div>
+            <div style="font-size:11px;color:#555;line-height:1.5;">Atamisqui, Robles, Avellaneda</div>
+            <div style="font-size:10px;color:#888;margin-top:4px;">Baja densidad · crecimiento alto · estrategia: más encuestadores por km²</div>
+          </div>
+          <div style="background:#fef9c3;border-radius:6px;padding:10px 12px;border-left:3px solid #d35400;">
+            <div style="font-size:11px;font-weight:600;color:#d35400;margin-bottom:4px;">🟡 Cluster 3 — Rural vulnerable</div>
+            <div style="font-size:11px;color:#555;line-height:1.5;">Moreno, Copo, Figueroa, Salavina</div>
+            <div style="font-size:10px;color:#888;margin-top:4px;">Alto índice vulnerabilidad · estrategia: capacitación específica en confianza</div>
+          </div>
+          <div style="background:#fee2e2;border-radius:6px;padding:10px 12px;border-left:3px solid #c0392b;">
+            <div style="font-size:11px;font-weight:600;color:#c0392b;margin-bottom:4px;">🔴 Cluster 4 — Crítico</div>
+            <div style="font-size:11px;color:#555;line-height:1.5;">Mitre, Aguirre, Sarmiento</div>
+            <div style="font-size:10px;color:#888;margin-top:4px;">Máxima vulnerabilidad · decrecimiento · estrategia diferenciada urgente</div>
+          </div>
+        </div>
+        <div style="background:#f0ede5;border-radius:6px;padding:10px 12px;font-size:11px;color:#555;line-height:1.6;">
+          <strong style="color:#1a1a2e;">¿Qué hace el modelo?</strong> En lugar de tratar los 27 departamentos igual, el K-Means identifica automáticamente qué zonas se parecen entre sí. Cada cluster recibe una estrategia de campo diferente. Resultado: menor rechazo, menor costo operativo, mejor calidad de datos.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+<div class="cta">
+  <p class="cta-q">"Se busca convertir datos dispersos del Censo 2022 en información visual accionable para que la Dirección sepa <em>dónde y por qué</em> se rechaza la encuesta."</p>
+  <div class="cta-src">ITSE · Tecnicatura en Ciencia de Datos e IA · PP2 · 2026</div>
+</div>
+
+<footer>
+  Achaval · Cabaña · Gomez · Pinto Villegas &nbsp;—&nbsp; Dirección General de Estadística y Censos · Santiago del Estero
+</footer>
+
+<script>
+// TIMER
+let t = 300, iv = null;
+const d = document.getElementById('tDisplay');
+function fmt(s) { return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
+function upd() {
+  d.textContent = fmt(t);
+  d.className = t <= 60 && t > 30 ? 'warn' : t <= 30 ? 'danger' : '';
+}
+function startTimer() {
+  if (iv) { clearInterval(iv); iv = null; return; }
+  iv = setInterval(() => { if (t <= 0) { clearInterval(iv); iv = null; return; } t--; upd(); }, 1000);
+}
+function resetTimer() { clearInterval(iv); iv = null; t = 300; upd(); }
+
+// DEMO DASHBOARD
+const demoDeps = [
+  {dep:'Capital',    pob:330112, pct:100},
+  {dep:'Banda',      pob:170651, pct:52},
+  {dep:'Río Hondo',  pob:66761,  pct:20},
+  {dep:'Robles',     pob:54015,  pct:16},
+  {dep:'Gral. Tab.', pob:46508,  pct:14},
+  {dep:'Choya',      pob:43736,  pct:13},
+  {dep:'Moreno',     pob:40460,  pct:12},
+];
+const demoVD = [
+  {dep:'Mitre',      idx:51.6, c:'#c0392b'},
+  {dep:'Salavina',   idx:46.8, c:'#c0392b'},
+  {dep:'Figueroa',   idx:46.6, c:'#c0392b'},
+  {dep:'San Martín', idx:43.4, c:'#d35400'},
+  {dep:'Sarmiento',  idx:41.4, c:'#d35400'},
+  {dep:'Banda',      idx:14.8, c:'#1a6b3a'},
+  {dep:'Capital',    idx:7.5,  c:'#1a6b3a'},
+];
+
+const b2 = document.getElementById('demoBars2');
+if (b2) demoDeps.forEach(d => {
+  b2.innerHTML += `<div style="display:grid;grid-template-columns:90px 1fr 65px;align-items:center;gap:8px;margin-bottom:6px;font-size:11px;color:#555;">
+    <span style="text-align:right">${d.dep}</span>
+    <div style="height:6px;background:#e8e4dc;border-radius:3px;overflow:hidden;"><div style="width:${d.pct}%;height:100%;border-radius:3px;background:linear-gradient(to right,#1a4480,#378add);"></div></div>
+    <span style="color:#888;">${(d.pob/1000).toFixed(0)}k hab</span>
+  </div>`;
+});
+
+const v2 = document.getElementById('demoVuln2');
+if (v2) demoVD.forEach(d => {
+  const p = Math.round(d.idx/51.6*100);
+  const s = d.idx>50?'🔴 Alto':d.idx>30?'🟡 Medio':'🟢 Bajo';
+  v2.innerHTML += `<div style="display:grid;grid-template-columns:90px 1fr 36px 60px;align-items:center;gap:8px;margin-bottom:5px;font-size:11px;color:#555;">
+    <span style="text-align:right">${d.dep}</span>
+    <div style="height:6px;background:#e8e4dc;border-radius:3px;overflow:hidden;"><div style="width:${p}%;height:100%;border-radius:3px;background:${d.c};"></div></div>
+    <span style="color:${d.c};font-weight:600;">${d.idx}</span>
+    <span style="font-size:10px;color:#888;">${s}</span>
+  </div>`;
+});
+
+function dTab(id) {
+  ['pob','vuln','kmeans'].forEach(t => {
+    const panel = document.getElementById('dp-'+t);
+    const btn   = document.getElementById('dbt-'+t);
+    if (!panel||!btn) return;
+    if (t===id) {
+      panel.style.display='block';
+      btn.style.borderBottom='2px solid #1a4480';
+      btn.style.fontWeight='600';
+      btn.style.color='#1a4480';
+    } else {
+      panel.style.display='none';
+      btn.style.borderBottom='2px solid transparent';
+      btn.style.fontWeight='normal';
+      btn.style.color='#888';
+    }
+  });
+}
+
+// SCROLL ANIMATIONS
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      const delay = e.target.dataset.d || 0;
+      setTimeout(() => e.target.classList.add('in'), delay);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.card').forEach((el, i) => { el.dataset.d = i * 80; obs.observe(el); });
+document.querySelectorAll('.step').forEach((el, i) => { el.dataset.d = i * 100; obs.observe(el); });
+</script>
+</body>
+</html>
